@@ -1,160 +1,257 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <title>Generátor hesel - Přihlášení</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071426">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KeyNest">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <title>KeyNest – generátor hesel</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Přihlašovací okno -->
-    <div id="loginBox" class="container">
-        <h1>🔒 Přihlášení</h1>
-        <input type="text" id="loginUser" placeholder="Uživatelské jméno" autocomplete="username" />
-        <input type="password" id="loginPassword" placeholder="Heslo" autocomplete="current-password" />
-        <button id="loginBtn" class="btn-main">Přihlásit se</button>
-        <button id="registerBtn" class="btn-secondary">Zaregistrovat / Nastavit heslo</button>
-        <div id="loginError" style="color: red; margin-top: 10px;"></div>
-    </div>
-    <!-- Okno pro nastavení/změnu hesla -->
-    <div id="setPasswordBox" class="container" style="display:none;">
-        <h1>🔑 Nastavit/změnit heslo</h1>
-        <input type="text" id="setUser" placeholder="Uživatelské jméno" autocomplete="username" />
-        <input type="password" id="setPassword" placeholder="Nové heslo" autocomplete="new-password" />
-        <button id="setPasswordBtn" class="btn-main">Nastavit heslo</button>
-        <button id="backToLogin" class="btn-secondary">Zpět na přihlášení</button>
-        <div id="setPasswordError" style="color: red; margin-top: 10px;"></div>
-    </div>
-    <!-- Hlavní aplikace (skrytá dokud není přihlášení) -->
-    <div id="mainApp" style="display: none;">
-        <div class="container">
-            <h1>🔒 Generátor hesel</h1>
-            <div id="welcome"></div>
-            <button id="changePwdBtn" class="btn-secondary" style="margin-bottom:20px;">Změnit heslo</button>
-            <form id="passwordForm" class="form-box">
-                <div class="form-row">
-                    <input type="text" id="appName" required placeholder="Název aplikace/webu">
-                </div>
-                <div class="form-row">
-                    <input type="text" id="username" required placeholder="Username">
-                </div>
-                <div class="form-row">
-                    <input type="number" id="length" min="6" value="10" required placeholder="Počet znaků">
-                </div>
-                <div class="options-row">
-                    <span>Možnosti hesla:</span>
-                    <label class="checkbox-label"><input type="checkbox" id="uppercase" checked> Velká písmena (A-Z)</label>
-                    <label class="checkbox-label"><input type="checkbox" id="digits" checked> Číslice (0-9)</label>
-                    <label class="checkbox-label"><input type="checkbox" id="special" checked> Speciální znaky (!@#$...)</label>
-                </div>
-                <div class="form-row">
-                    <button type="submit" class="btn-main">✨ Vygenerovat heslo</button>
-                </div>
-            </form>
-            <div id="result" class="result" style="display:none;">
-                <div class="generated-label">Vygenerované heslo:</div>
-                <div class="generated-password" id="generatedPassword"></div>
-            </div>
-            
-            <h2>🕒 Historie hesel</h2>
-            <button id="exportCSV" class="btn-secondary">⬇️ Exportovat CSV</button>
-            <table id="historyTable">
-                <thead>
-                    <tr>
-                        <th>Datum</th>
-                        <th>Aplikace/Web</th>
-                        <th>Username</th>
-                        <th>Heslo</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Historie se zde zobrazí -->
-                </tbody>
-            </table>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="page-shell">
+    <section id="loginBox" class="auth-card panel">
+      <div class="brand-mark" aria-hidden="true">K</div>
+      <p class="eyebrow">SOUKROMÝ TREZOR</p>
+      <h1>Vítejte v <span>KeyNest</span></h1>
+      <p class="subtitle">Generujte a uchovávejte přístupové údaje přehledně na jednom místě.</p>
+
+      <label class="field">
+        <span>Uživatelské jméno</span>
+        <input type="text" id="loginUser" placeholder="např. zdenka" autocomplete="username">
+      </label>
+      <label class="field">
+        <span>Heslo</span>
+        <div class="input-action">
+          <input type="password" id="loginPassword" placeholder="Zadejte heslo" autocomplete="current-password">
+          <button type="button" class="icon-btn toggle-password" data-target="loginPassword" aria-label="Zobrazit heslo">◉</button>
         </div>
-    </div>
-    <script src="script.js"></script>
-    <script>
-    // Uživatelé a hesla jsou uloženy v LocalStorage jako objekt {username: password}
-    function getUsers() {
-        return JSON.parse(localStorage.getItem("users_db") || "{}");
-    }
-    function setUsers(usersObj) {
-        localStorage.setItem("users_db", JSON.stringify(usersObj));
-    }
-    // Aktuálně přihlášený uživatel
-    let currentUser = null;
+      </label>
 
-    // Přihlášení
-    document.getElementById("loginBtn").onclick = function() {
-        const user = document.getElementById("loginUser").value.trim();
-        const pwd = document.getElementById("loginPassword").value;
-        const users = getUsers();
-        if (user in users && users[user] === pwd) {
-            currentUser = user;
-            showMainApp();
-        } else {
-            document.getElementById("loginError").textContent = "Špatné jméno nebo heslo!";
-        }
-    };
-    // Registrace / změna hesla
-    document.getElementById("registerBtn").onclick = function() {
-        document.getElementById("loginBox").style.display = "none";
-        document.getElementById("setPasswordBox").style.display = "block";
-        document.getElementById("setUser").value = document.getElementById("loginUser").value;
-    };
-    document.getElementById("backToLogin").onclick = function() {
-        document.getElementById("setPasswordBox").style.display = "none";
-        document.getElementById("loginBox").style.display = "block";
-    };
-    document.getElementById("setPasswordBtn").onclick = function() {
-        const user = document.getElementById("setUser").value.trim();
-        const pwd = document.getElementById("setPassword").value;
-        if (!user) {
-            document.getElementById("setPasswordError").textContent = "Zadejte jméno!";
-            return;
-        }
-        if (!pwd) {
-            document.getElementById("setPasswordError").textContent = "Zadejte heslo!";
-            return;
-        }
-        const users = getUsers();
-        users[user] = pwd;
-        setUsers(users);
-        document.getElementById("setPasswordError").textContent = "";
-        document.getElementById("setPasswordBox").style.display = "none";
-        document.getElementById("loginBox").style.display = "block";
-        document.getElementById("loginUser").value = user;
-        document.getElementById("loginPassword").value = "";
-        document.getElementById("loginError").textContent = "Heslo nastaveno, můžete se přihlásit.";
-    };
-    // Enter také spustí přihlášení/registraci
-    document.getElementById("loginUser").addEventListener("keydown", function(e) {
-        if (e.key === "Enter") document.getElementById("loginBtn").click();
-    });
-    document.getElementById("loginPassword").addEventListener("keydown", function(e) {
-        if (e.key === "Enter") document.getElementById("loginBtn").click();
-    });
-    document.getElementById("setUser").addEventListener("keydown", function(e) {
-        if (e.key === "Enter") document.getElementById("setPasswordBtn").click();
-    });
-    document.getElementById("setPassword").addEventListener("keydown", function(e) {
-        if (e.key === "Enter") document.getElementById("setPasswordBtn").click();
-    });
+      <button id="loginBtn" class="btn btn-primary">Přihlásit se <span>→</span></button>
+      <button id="registerBtn" class="btn btn-ghost">Vytvořit účet nebo změnit heslo</button>
+      <div id="loginError" class="message" role="status" aria-live="polite"></div>
+    </section>
 
-    // Změna hesla z hlavní aplikace
-    document.getElementById("changePwdBtn").onclick = function() {
-        document.getElementById("mainApp").style.display = "none";
-        document.getElementById("setPasswordBox").style.display = "block";
-        document.getElementById("setUser").value = currentUser;
-    };
+    <section id="setPasswordBox" class="auth-card panel" hidden>
+      <button id="backToLogin" class="back-btn" type="button">← Zpět</button>
+      <div class="brand-mark small" aria-hidden="true">K</div>
+      <p class="eyebrow">NASTAVENÍ ÚČTU</p>
+      <h1>Nastavit <span>přístup</span></h1>
+      <p class="subtitle">Zvolte uživatelské jméno a heslo pro vstup do aplikace.</p>
 
-    // Zobrazení hlavní aplikace po přihlášení
-    function showMainApp() {
-        document.getElementById("loginBox").style.display = "none";
-        document.getElementById("setPasswordBox").style.display = "none";
-        document.getElementById("mainApp").style.display = "block";
-        document.getElementById("welcome").textContent = "Přihlášen jako: " + currentUser;
-    }
-    </script>
+      <label class="field">
+        <span>Uživatelské jméno</span>
+        <input type="text" id="setUser" placeholder="Uživatelské jméno" autocomplete="username">
+      </label>
+      <label class="field">
+        <span>Nové heslo</span>
+        <div class="input-action">
+          <input type="password" id="setPassword" placeholder="Nové heslo" autocomplete="new-password">
+          <button type="button" class="icon-btn toggle-password" data-target="setPassword" aria-label="Zobrazit heslo">◉</button>
+        </div>
+      </label>
+
+      <button id="setPasswordBtn" class="btn btn-primary">Uložit heslo <span>✓</span></button>
+      <div id="setPasswordError" class="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="mainApp" class="app-shell" hidden>
+      <header class="topbar panel">
+        <div class="brand-inline">
+          <div class="brand-mark small" aria-hidden="true">K</div>
+          <div><strong>KeyNest</strong><small>Generátor hesel</small></div>
+        </div>
+        <div class="top-actions">
+          <button id="openServiceBtn" class="btn btn-ghost compact service-nav" type="button">Servis</button>
+          <button id="openAboutBtn" class="btn btn-ghost compact about-nav" type="button">O aplikaci</button>
+          <button id="themeBtn" class="round-btn" type="button" aria-label="Přepnout motiv">☾</button>
+          <button id="logoutBtn" class="btn btn-ghost compact" type="button">Odhlásit</button>
+        </div>
+      </header>
+
+      <div id="homeScreen">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">BEZPEČNÁ PRACOVNÍ PLOCHA</p>
+          <h1>Silná hesla bez <span>zbytečné námahy.</span></h1>
+          <p id="welcome" class="subtitle"></p>
+        </div>
+        <div class="security-orb" aria-hidden="true"><span>✓</span><small>Připraveno</small></div>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel generator-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">NOVÝ ZÁZNAM</p><h2>Vygenerovat heslo</h2></div>
+
+          </div>
+
+          <form id="passwordForm">
+            <div class="two-columns">
+              <label class="field"><span>Aplikace nebo web</span><input type="text" id="appName" required placeholder="např. Instagram"></label>
+              <label class="field"><span>Uživatelské jméno</span><input type="text" id="username" required placeholder="E-mail nebo přezdívka"></label>
+            </div>
+
+            <div class="length-block">
+              <div class="length-heading"><span>Délka hesla</span><output id="lengthValue">16 znaků</output></div>
+              <input type="range" id="lengthRange" min="6" max="40" value="16">
+              <input type="number" id="length" min="6" max="40" value="16" required aria-label="Délka hesla">
+            </div>
+
+            <div class="option-grid">
+              <label class="option-card"><input type="checkbox" id="uppercase" checked><span class="checkmark">✓</span><span><strong>Velká písmena</strong><small>A–Z</small></span></label>
+              <label class="option-card"><input type="checkbox" id="digits" checked><span class="checkmark">✓</span><span><strong>Číslice</strong><small>0–9</small></span></label>
+              <label class="option-card"><input type="checkbox" id="special" checked><span class="checkmark">✓</span><span><strong>Speciální znaky</strong><small>! @ # $</small></span></label>
+            </div>
+
+            <button type="submit" class="btn btn-primary wide">Vygenerovat bezpečné heslo <span>✦</span></button>
+          </form>
+
+          <div id="result" class="result-card" hidden>
+            <div><p id="resultLabel">Vygenerované heslo</p><code id="generatedPassword"></code></div>
+            <button id="copyResult" class="btn btn-secondary" type="button">Kopírovat</button>
+          </div>
+        </section>
+
+        <aside class="panel tips-panel">
+          <p class="eyebrow">RYCHLÁ KONTROLA</p>
+          <h2>Bezpečnost hesla</h2>
+          <div class="score-ring"><strong id="scoreValue">100</strong><span>/ 100</span></div>
+          <div class="meter"><span id="scoreMeter"></span></div>
+          <p id="scoreText" class="score-text">Výborná kombinace pro běžné použití.</p>
+          <ul class="tips-list">
+            <li><span>✓</span> Použijte alespoň 12 znaků</li>
+            <li><span>✓</span> Kombinujte různé typy znaků</li>
+            <li><span>✓</span> Pro každou službu jiné heslo</li>
+          </ul>
+        </aside>
+      </div>
+
+      <section class="panel history-panel">
+        <div class="section-heading history-heading">
+          <div><p class="eyebrow">ULOŽENÉ ZÁZNAMY</p><h2>Historie hesel</h2></div>
+          <div class="history-actions">
+            <button id="exportCSV" class="btn btn-secondary" type="button">Exportovat CSV</button>
+            <button id="clearHistory" class="btn btn-danger" type="button">Smazat historii</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="historyTable">
+            <thead><tr><th>Datum</th><th>Aplikace / web</th><th>Uživatel</th><th>Heslo</th><th>Akce</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div id="emptyHistory" class="empty-state"><span>◇</span><strong>Zatím tu nic není</strong><p>První vygenerované heslo se zobrazí právě zde.</p></div>
+        </div>
+      </section>
+
+      </div>
+
+
+      <section id="serviceScreen" class="service-screen" hidden>
+        <div class="service-hero panel">
+          <button id="backFromServiceBtn" class="back-btn" type="button">← Zpět do aplikace</button>
+          <p class="eyebrow">SPRÁVA APLIKACE</p>
+          <h1>Servis</h1>
+          <p class="subtitle">Import dat a nastavení přístupového hesla na jednom místě.</p>
+        </div>
+
+        <div class="service-grid">
+          <section class="panel service-card">
+            <div class="service-icon">⇩</div>
+            <p class="eyebrow">IMPORT DAT</p>
+            <h2>Importovat hesla z XLS</h2>
+            <p class="service-description">Vyberte soubor ve formátu <strong>.xls</strong>. První list musí obsahovat záhlaví sloupců.</p>
+            <div class="format-box">
+              <strong>Podporované sloupce</strong>
+              <span>Datum · Aplikace/Web · Uživatelské jméno · Heslo</span>
+            </div>
+            <label class="file-picker" for="xlsImport">
+              <span id="xlsFileName">Vybrat soubor .xls</span>
+              <small>Soubor se zpracuje pouze v tomto zařízení</small>
+            </label>
+            <input id="xlsImport" type="file" accept=".xls,application/vnd.ms-excel" hidden>
+            <button id="importXlsBtn" class="btn btn-primary" type="button" disabled>Importovat vybraný soubor</button>
+            <div id="importStatus" class="service-status" role="status" aria-live="polite"></div>
+          </section>
+
+          <section class="panel service-card">
+            <div class="service-icon">⌁</div>
+            <p class="eyebrow">ZABEZPEČENÍ</p>
+            <h2>Změna hesla</h2>
+            <p class="service-description">Změňte heslo používané pro přihlášení do aplikace.</p>
+            <label class="field"><span>Současné heslo</span><input id="serviceCurrentPassword" type="password" autocomplete="current-password"></label>
+            <label class="field"><span>Nové heslo</span><input id="serviceNewPassword" type="password" minlength="6" autocomplete="new-password"></label>
+            <label class="field"><span>Nové heslo znovu</span><input id="serviceConfirmPassword" type="password" minlength="6" autocomplete="new-password"></label>
+            <button id="serviceChangePasswordBtn" class="btn btn-primary" type="button">Uložit nové heslo</button>
+            <div id="passwordChangeStatus" class="service-status" role="status" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="aboutScreen" class="about-screen" hidden>
+        <div class="about-hero panel">
+          <button id="backHomeBtn" class="back-btn" type="button">← Zpět do aplikace</button>
+          <div class="brand-mark" aria-hidden="true">K</div>
+          <p class="eyebrow">INFORMACE O APLIKACI</p>
+          <h1>KeyNest <span>1.2.0</span></h1>
+          <p class="subtitle">Generátor hesel s lokální historií a přehledným ovládáním.</p>
+        </div>
+
+        <div class="about-grid">
+          <section class="panel version-panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">CO JE NOVÉHO</p><h2>Historie verzí</h2></div>
+            </div>
+            <div class="timeline">
+              <article class="version-item current">
+                <div class="version-dot"></div>
+                <div><div class="version-title"><strong>Verze 1.2.0</strong><span>Aktuální</span></div><p>Přidána obrazovka Servis s importem hesel ze souboru XLS a bezpečnou změnou přístupového hesla.</p></div>
+              </article>
+              <article class="version-item">
+                <div class="version-dot"></div>
+                <div><div class="version-title"><strong>Verze 1.1.0</strong></div><p>Přidána samostatná obrazovka s historií verzí, informacemi o aplikaci a copyrightem.</p></div>
+              </article>
+              <article class="version-item">
+                <div class="version-dot"></div>
+                <div><div class="version-title"><strong>Verze 1.0.1</strong></div><p>Přidána instalace aplikace na plochu, PWA manifest, ikony a podpora samostatného spuštění.</p></div>
+              </article>
+              <article class="version-item">
+                <div class="version-dot"></div>
+                <div><div class="version-title"><strong>Verze 1.0.0</strong></div><p>Nový moderní responzivní design, světlý a tmavý režim, bezpečnější generování a rozšířená správa historie.</p></div>
+              </article>
+            </div>
+          </section>
+
+          <aside class="panel copyright-panel">
+            <div class="copyright-symbol">©</div>
+            <p class="eyebrow">AUTOR A PRÁVA</p>
+            <h2>Zdeňka Chrzová</h2>
+            <p>© <span id="copyrightYear">2026</span> Zdeňka Chrzová</p>
+            <p class="copyright-note">Všechna práva vyhrazena.</p>
+            <div class="app-facts">
+              <div><span>Aktuální verze</span><strong>1.2.0</strong></div>
+              <div><span>Ukládání dat</span><strong>Lokálně</strong></div>
+              <div><span>Režim aplikace</span><strong>PWA</strong></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>KeyNest · Verze 1.2.0 · © <span id="footerYear">2026</span> Zdeňka Chrzová</footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

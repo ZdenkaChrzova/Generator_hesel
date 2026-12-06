@@ -1,0 +1,16 @@
+{
+  "name": "KeyNest – generátor hesel",
+  "short_name": "KeyNest",
+  "description": "Generátor hesel s lokální historií a servisními nástroji a přehledem verzí.",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06111f",
+  "theme_color": "#071426",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
