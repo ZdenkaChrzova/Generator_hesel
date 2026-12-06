@@ -72,7 +72,6 @@
         </div>
         <div class="top-actions">
           <button id="openServiceBtn" class="btn btn-ghost compact service-nav" type="button">Servis</button>
-          <button id="openAboutBtn" class="btn btn-ghost compact about-nav" type="button">O aplikaci</button>
           <button id="themeBtn" class="round-btn" type="button" aria-label="Přepnout motiv">☾</button>
           <button id="logoutBtn" class="btn btn-ghost compact" type="button">Odhlásit</button>
         </div>
@@ -195,58 +194,57 @@
             <div id="passwordChangeStatus" class="service-status" role="status" aria-live="polite"></div>
           </section>
         </div>
+
+        <section class="service-info-section">
+          <div class="service-section-heading">
+            <p class="eyebrow">INFORMACE O APLIKACI</p>
+            <h2>O aplikaci a historie verzí</h2>
+          </div>
+          <div class="about-grid">
+            <section class="panel version-panel">
+              <div class="section-heading">
+                <div><p class="eyebrow">CO JE NOVÉHO</p><h2>Historie verzí</h2></div>
+              </div>
+              <div class="timeline">
+                <article class="version-item current">
+                  <div class="version-dot"></div>
+                  <div><div class="version-title"><strong>Verze 1.2.1</strong><span>Aktuální</span></div><p>Obrazovky Servis a O aplikaci byly sloučeny. Na hlavní obrazovce zůstala pouze navigace do Servisu.</p></div>
+                </article>
+                <article class="version-item">
+                  <div class="version-dot"></div>
+                  <div><div class="version-title"><strong>Verze 1.2.0</strong></div><p>Přidána obrazovka Servis s importem hesel ze souboru XLS a změnou přístupového hesla.</p></div>
+                </article>
+                <article class="version-item">
+                  <div class="version-dot"></div>
+                  <div><div class="version-title"><strong>Verze 1.1.0</strong></div><p>Přidána samostatná obrazovka s historií verzí, informacemi o aplikaci a copyrightem.</p></div>
+                </article>
+                <article class="version-item">
+                  <div class="version-dot"></div>
+                  <div><div class="version-title"><strong>Verze 1.0.1</strong></div><p>Přidána instalace aplikace na plochu, PWA manifest, ikony a podpora samostatného spuštění.</p></div>
+                </article>
+                <article class="version-item">
+                  <div class="version-dot"></div>
+                  <div><div class="version-title"><strong>Verze 1.0.0</strong></div><p>Nový moderní responzivní design, světlý a tmavý režim, bezpečnější generování a rozšířená správa historie.</p></div>
+                </article>
+              </div>
+            </section>
+            <aside class="panel copyright-panel">
+              <div class="copyright-symbol">©</div>
+              <p class="eyebrow">AUTOR A PRÁVA</p>
+              <h2>Zdeňka Chrzová</h2>
+              <p>© <span id="copyrightYear">2026</span> Zdeňka Chrzová</p>
+              <p class="copyright-note">Všechna práva vyhrazena.</p>
+              <div class="app-facts">
+                <div><span>Aktuální verze</span><strong>1.2.1</strong></div>
+                <div><span>Ukládání dat</span><strong>Lokálně</strong></div>
+                <div><span>Režim aplikace</span><strong>PWA</strong></div>
+              </div>
+            </aside>
+          </div>
+        </section>
       </section>
 
-      <section id="aboutScreen" class="about-screen" hidden>
-        <div class="about-hero panel">
-          <button id="backHomeBtn" class="back-btn" type="button">← Zpět do aplikace</button>
-          <div class="brand-mark" aria-hidden="true">K</div>
-          <p class="eyebrow">INFORMACE O APLIKACI</p>
-          <h1>KeyNest <span>1.2.0</span></h1>
-          <p class="subtitle">Generátor hesel s lokální historií a přehledným ovládáním.</p>
-        </div>
-
-        <div class="about-grid">
-          <section class="panel version-panel">
-            <div class="section-heading">
-              <div><p class="eyebrow">CO JE NOVÉHO</p><h2>Historie verzí</h2></div>
-            </div>
-            <div class="timeline">
-              <article class="version-item current">
-                <div class="version-dot"></div>
-                <div><div class="version-title"><strong>Verze 1.2.0</strong><span>Aktuální</span></div><p>Přidána obrazovka Servis s importem hesel ze souboru XLS a bezpečnou změnou přístupového hesla.</p></div>
-              </article>
-              <article class="version-item">
-                <div class="version-dot"></div>
-                <div><div class="version-title"><strong>Verze 1.1.0</strong></div><p>Přidána samostatná obrazovka s historií verzí, informacemi o aplikaci a copyrightem.</p></div>
-              </article>
-              <article class="version-item">
-                <div class="version-dot"></div>
-                <div><div class="version-title"><strong>Verze 1.0.1</strong></div><p>Přidána instalace aplikace na plochu, PWA manifest, ikony a podpora samostatného spuštění.</p></div>
-              </article>
-              <article class="version-item">
-                <div class="version-dot"></div>
-                <div><div class="version-title"><strong>Verze 1.0.0</strong></div><p>Nový moderní responzivní design, světlý a tmavý režim, bezpečnější generování a rozšířená správa historie.</p></div>
-              </article>
-            </div>
-          </section>
-
-          <aside class="panel copyright-panel">
-            <div class="copyright-symbol">©</div>
-            <p class="eyebrow">AUTOR A PRÁVA</p>
-            <h2>Zdeňka Chrzová</h2>
-            <p>© <span id="copyrightYear">2026</span> Zdeňka Chrzová</p>
-            <p class="copyright-note">Všechna práva vyhrazena.</p>
-            <div class="app-facts">
-              <div><span>Aktuální verze</span><strong>1.2.0</strong></div>
-              <div><span>Ukládání dat</span><strong>Lokálně</strong></div>
-              <div><span>Režim aplikace</span><strong>PWA</strong></div>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <footer>KeyNest · Verze 1.2.0 · © <span id="footerYear">2026</span> Zdeňka Chrzová</footer>
+      <footer>KeyNest · Verze 1.2.1 · © <span id="footerYear">2026</span> Zdeňka Chrzová</footer>
     </section>
   </main>
 

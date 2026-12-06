@@ -116,14 +116,10 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', () => naviga
 function hideAppScreens(){
   document.querySelector('#homeScreen').hidden=true;
   document.querySelector('#serviceScreen').hidden=true;
-  document.querySelector('#aboutScreen').hidden=true;
 }
-function showAboutScreen(){hideAppScreens();document.querySelector('#aboutScreen').hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
 function showServiceScreen(){hideAppScreens();document.querySelector('#serviceScreen').hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
 function showHomeScreen(){hideAppScreens();document.querySelector('#homeScreen').hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelector('#openAboutBtn').addEventListener('click',showAboutScreen);
 document.querySelector('#openServiceBtn').addEventListener('click',showServiceScreen);
-document.querySelector('#backHomeBtn').addEventListener('click',showHomeScreen);
 document.querySelector('#backFromServiceBtn').addEventListener('click',showHomeScreen);
 
 let selectedXlsFile=null;
